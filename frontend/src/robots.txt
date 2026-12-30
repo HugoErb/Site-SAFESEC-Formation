@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /admin/
 Allow: /
 
 Sitemap: https://safesec-formation.fr/sitemap.xml

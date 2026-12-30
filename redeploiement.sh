@@ -33,6 +33,13 @@ fi
 echo "Récupération des dernières modifications Git..."
 git pull origin
 
+# Dépendances du serveur (l'application en cours garde les siennes en mémoire jusqu'au rechargement)
+echo "Installation des dépendances du serveur..."
+if ! $NPM_CMD ci --omit=dev; then
+    echo "Erreur : L'installation des dépendances du serveur a échoué. L'ancien site reste en ligne, mais ne doit pas être redémarré avant une installation réussie."
+    exit 1
+fi
+
 # Installation reproductible et build du frontend
 cd frontend || exit 1
 echo "Installation des dépendances frontend..."
@@ -49,24 +56,16 @@ fi
 
 # Préparer le nouveau build sans interrompre la version en ligne
 cd "$dossierRacine"
-dossierDistFrontend=$(find "$dossierRacine/frontend/dist" -mindepth 1 -maxdepth 1 -type d)
-dossierNavigateur="$dossierDistFrontend/browser"
+dossierDistFrontend="$dossierRacine/frontend/dist/site-safesecformation"
 
-if [ -d "$dossierNavigateur" ]; then
-    echo "Préparation du build dans $dossierDistTemp"
-    rm -rf "$dossierDistTemp"
-    mkdir -p "$dossierDistTemp"
-    cp -r "$dossierNavigateur"/. "$dossierDistTemp"/
-elif [ -d "$dossierDistFrontend" ]; then
-    # Compatibilité avec l'ancien format de sortie Angular.
-    echo "Préparation du build Angular classique dans $dossierDistTemp"
-    rm -rf "$dossierDistTemp"
-    mkdir -p "$dossierDistTemp"
-    cp -r "$dossierDistFrontend"/. "$dossierDistTemp"/
-else
+if [ ! -f "$dossierDistFrontend/index.html" ]; then
     echo "Erreur : Aucun build exploitable trouvé. L'ancien site reste en ligne."
     exit 1
 fi
+
+echo "Préparation du build dans $dossierDistTemp"
+rm -rf "$dossierDistTemp"
+cp -r "$dossierDistFrontend" "$dossierDistTemp"
 
 # Le remplacement n'a lieu qu'une fois le nouveau build entièrement prêt.
 echo "Mise en ligne du nouveau build..."

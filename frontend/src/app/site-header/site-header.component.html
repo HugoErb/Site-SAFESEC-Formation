@@ -1,0 +1,41 @@
+<header class="px-4 lg:px-6 h-16 flex items-center fixed w-full bg-white z-50 shadow-sm border-b border-gray-200">
+	<a class="flex items-center justify-center" routerLink="/home" aria-label="Accueil SAFESEC Formation">
+		<img src="/assets/imgs/logo-64.webp" width="48" height="48" alt="" class="w-10 sm:w-12" />
+		<span class="brand-lockup ml-3">
+			<span class="brand-lockup__name">SAFESEC</span>
+			<span class="brand-lockup__descriptor">Formation</span>
+		</span>
+	</a>
+
+	<!-- Navigation principale pour les grands écrans -->
+	<nav class="hidden h-full lg:flex ml-auto -mr-4 lg:-mr-6 items-center" aria-label="Navigation principale">
+		<a *ngFor="let link of links" class="site-nav-link text-base font-medium" routerLink="/home" [fragment]="link.section">{{ link.label }}</a>
+	</nav>
+
+	<!-- Menu burger pour les petits écrans -->
+	<button
+		type="button"
+		class="site-menu-toggle ml-auto grid lg:hidden"
+		[class.site-menu-toggle--open]="burgerMenuOpened"
+		[attr.aria-expanded]="burgerMenuOpened"
+		aria-controls="mobile-navigation"
+		aria-label="Ouvrir ou fermer le menu"
+		(click)="toggleBurgerMenu($event)"
+	>
+		<i class="fa-solid" [class.fa-bars]="!burgerMenuOpened" [class.fa-xmark]="burgerMenuOpened" aria-hidden="true"></i>
+	</button>
+	<nav
+		#menuBurger
+		id="mobile-navigation"
+		class="site-mobile-menu absolute left-0 top-full w-full lg:hidden"
+		aria-label="Navigation mobile"
+		*ngIf="burgerMenuOpened"
+	>
+		<div class="mx-auto grid max-w-[1280px] gap-2 px-4 sm:grid-cols-2 sm:px-6">
+			<a *ngFor="let link of links" class="site-mobile-link" routerLink="/home" [fragment]="link.section">
+				<span class="site-mobile-link__icon"><i class="fa-solid" [ngClass]="link.icon" aria-hidden="true"></i></span>
+				<span>{{ link.mobileLabel }}</span>
+			</a>
+		</div>
+	</nav>
+</header>

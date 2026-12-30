@@ -1,14 +1,22 @@
-import { Component, ElementRef, HostListener, ViewChild, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonService } from '../common.service';
 import { SeoService } from '../seo.service';
+import { SiteHeaderComponent } from '../site-header/site-header.component';
+import { TRAININGS } from '../trainings';
+
+interface CalendarCell {
+    day: number;
+    month: string;
+    year: number;
+}
 
 @Component({
     selector: 'app-training-form',
     standalone: true,
-    imports: [CommonModule, FormsModule],
+    imports: [CommonModule, FormsModule, SiteHeaderComponent],
     templateUrl: './training-form.component.html'
 })
 export class TrainingFormComponent implements OnInit {
@@ -19,7 +27,7 @@ export class TrainingFormComponent implements OnInit {
         private readonly seo: SeoService
     ) {
     }
-    burgerMenuOpened: boolean = false;
+    readonly trainings = TRAININGS;
 
     // Variables pour le mail
     postalCodeMail: string = "";
@@ -64,7 +72,7 @@ export class TrainingFormComponent implements OnInit {
 
         // On récupère le nom de la formation de la page home
         const requestedTraining = this.activatedRoute.snapshot.queryParamMap.get('formation');
-        if (requestedTraining) {
+        if (requestedTraining && TRAININGS.includes(requestedTraining)) {
             this.chosenTrainingName = requestedTraining;
         }
 
@@ -72,47 +80,6 @@ export class TrainingFormComponent implements OnInit {
         this.today = this.getCurrentYear() + this.getCurrentMonth() + ("0" + this.getCurrentDay()).slice(-2);
         this.activeDate = this.getCurrentYear() + this.getCurrentMonth();
         this.populateCalendar(parseInt(this.activeDate.slice(0, 4)), this.activeDate.slice(4, 6));
-    }
-
-    /**
-    * Gère les clics à l'extérieur du menu burger pour fermer le menu.
-    * 
-    * Cette méthode est déclenchée par un écouteur d'événements qui surveille tous les clics dans le document.
-    * Si le menu burger est ouvert et que le clic n'est pas dans le menu burger,
-    * alors le menu sera fermé. Ceci est vérifié en utilisant la méthode `contains` sur l'élément natif du menu burger.
-    * 
-    * @param event L'objet MouseEvent associé au clic du document.
-    */
-    @ViewChild('menuBurger') menuBurger!: ElementRef;
-    @HostListener('document:click', ['$event'])
-    onClickOutside(event: MouseEvent) {
-        if (this.burgerMenuOpened && !this.menuBurger.nativeElement.contains(event.target)) {
-            this.burgerMenuOpened = false;
-        }
-    }
-
-    /**
-    * Navigue vers un composant spécifié et, optionnellement, fait défiler vers une section au sein de ce composant.
-    *
-    * @param {string} composant - Le nom du composant vers lequel naviguer. Cela doit être le chemin ou
-    *                             la route associée au composant cible dans la configuration de routage Angular.
-    * @param {string} section - La section au sein du composant cible vers laquelle l'utilisateur doit être redirigé.
-    *                           Ce paramètre est optionnel et est utilisé pour indiquer une section ou
-    *                           un fragment spécifique au sein du composant.
-    */
-    navigateTo(component: string, section: string) {
-        this.router.navigate([component], { fragment: section || undefined });
-    }
-
-    /**
-    * Sert à ouvrir ou fermer le menu burger en inversant l'état actuel du menu. 
-    * Elle arrête également la propagation de l'événement de clic pour éviter des interactions indésirables avec d'autres éléments de l'interface utilisateur.
-    * 
-    * @param {MouseEvent} event - L'événement de clic qui a déclenché l'appel de la méthode. Utilisé pour arrêter la propagation de l'événement.
-    */
-    toggleBurgerMenu(event: MouseEvent): void {
-        event.stopPropagation();
-        this.burgerMenuOpened = !this.burgerMenuOpened;
     }
 
     /**
@@ -196,10 +163,9 @@ export class TrainingFormComponent implements OnInit {
 
     /**
     * Prépare et envoie un email en utilisant le service commun.
-    * Si l'envoi de l'email réussit, on réinitialise les champs de saisie.
+    * Si l'envoi de l'email réussit, on revient au catalogue.
     *
-    * @returns {Promise<void>} Une promesse qui se résout une fois que l'email a été envoyé et que les 
-    * champs de saisie ont été réinitialisés en cas de succès.
+    * @returns {Promise<void>} Une promesse qui se résout une fois la tentative d'envoi terminée.
     */
     async sendMail(): Promise<void> {
         const fields = new Map([
@@ -219,7 +185,7 @@ export class TrainingFormComponent implements OnInit {
             ['Informations complémentaires', this.moreInformationMail]
         ]);
         if (await this.commonService.sendMail(fields, true)) {
-            this.navigateTo('home', 'catalogue');
+            this.router.navigate(['home'], { fragment: 'catalogue' });
         }
     }
 
@@ -242,8 +208,7 @@ export class TrainingFormComponent implements OnInit {
         '11': 'Novembre',
         '12': 'Décembre'
     };
-    calendarDays: any[] = [];
-    cellHeight: string = '';
+    calendarDays: CalendarCell[][] = [];
     swipeLeft: boolean = false;
     swipeRight: boolean = false;
     today: string = '';
@@ -253,24 +218,28 @@ export class TrainingFormComponent implements OnInit {
         return this.monthes[month] + ' ' + this.activeDate.slice(0, 4);
     }
 
-    get cellHeightUnit() {
-        return this.cellHeight + 'px';
+    @ViewChild('trainingDateInput') trainingDateInput!: ElementRef<HTMLInputElement>;
+
+    /** Ouvre le calendrier. Bloque l'action par défaut, car Entrée enverrait le formulaire. */
+    openCalendar(event: Event) {
+        event.preventDefault();
+        this.active = true;
     }
 
-    focus() {
-        this.active = true;
-        const input = document.querySelector('input');
-        if (input) {
-            this.cellHeight = (input.offsetWidth) / 7 + 'px';
+    /** Ferme le calendrier en rendant le focus au champ. */
+    closeCalendar() {
+        if (this.active) {
+            // Le focus est déplacé avant le retrait du calendrier, qui peut contenir le bouton actif.
+            this.trainingDateInput.nativeElement.focus();
+            this.active = false;
         }
     }
 
-    blur() {
-        this.active = false;
-    }
-
-    prevent(event: MouseEvent) {
-        event.preventDefault();
+    /** Ferme le calendrier quand le focus sort du champ et du calendrier. */
+    closeCalendarOnLeave(event: FocusEvent) {
+        if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) {
+            this.active = false;
+        }
     }
 
     getCurrentDay() {
@@ -309,19 +278,19 @@ export class TrainingFormComponent implements OnInit {
         return (new Date(year, month - 1, 1).getDay() - 1 + 7) % 7;
     }
 
-    populateCalendar(year: number, month: number | string) {
+    populateCalendar(year: number, month: string) {
         this.calendarDays = [];
-        const firstDayOfMonth = this.getFirstDayOfMonth(year, parseInt(month as string));
-        const numberOfDaysInMonth = this.getNumberOfDaysInMonth(year, parseInt(month as string));
+        const firstDayOfMonth = this.getFirstDayOfMonth(year, parseInt(month));
+        const numberOfDaysInMonth = this.getNumberOfDaysInMonth(year, parseInt(month));
         let dayNumber = 1;
         const numberOfRows = Math.ceil((firstDayOfMonth + numberOfDaysInMonth) / 7);
         for (let x = 0; x < numberOfRows; x++) {
-            const row = [];
+            const row: CalendarCell[] = [];
             for (let y = 0; y < 7; y++) {
                 if (x === 0 && y < firstDayOfMonth) {
                     row.push({
-                        day: this.getNumberOfDaysInPreviousMonth(year, month as string) - (firstDayOfMonth - y - 1),
-                        month: this.getPreviousMonth(month as string),
+                        day: this.getNumberOfDaysInPreviousMonth(year, month) - (firstDayOfMonth - y - 1),
+                        month: this.getPreviousMonth(month),
                         year: year - (month === '01' ? 1 : 0)
                     });
                 } else if (dayNumber <= numberOfDaysInMonth) {
@@ -329,7 +298,7 @@ export class TrainingFormComponent implements OnInit {
                 } else {
                     row.push({
                         day: dayNumber++ - numberOfDaysInMonth,
-                        month: this.getNextMonth(month as string),
+                        month: this.getNextMonth(month),
                         year: year + (month === '12' ? 1 : 0)
                     });
                 }
@@ -368,26 +337,21 @@ export class TrainingFormComponent implements OnInit {
         this.animeSwipeLeft();
     }
 
-    selectDay(cell: any) {
-        if (!this.isInPast(cell) && (cell.month === this.activeDate.slice(4, 6))) {
+    selectDay(cell: CalendarCell) {
+        if (!this.isDisabled(cell)) {
             this.activeDay = ("0" + cell.day).slice(-2) + cell.month + cell.year;
             this.trainingDateMail = ("0" + cell.day).slice(-2) + '/' + cell.month + '/' + cell.year;
-            this.active = false;
+            this.closeCalendar();
         }
     }
 
-    isSelected(cell: any) {
+    isSelected(cell: CalendarCell) {
         return ("0" + cell.day).slice(-2) + cell.month + cell.year === this.activeDay;
     }
 
-    isDisabled(cell: any) {
+    isDisabled(cell: CalendarCell) {
         const cellDate = cell.year + cell.month + ("0" + cell.day).slice(-2);
         return cellDate < this.today || cell.month !== this.activeDate.slice(4, 6);
-    }
-
-    isInPast(cell: any) {
-        const cellDate = cell.year + cell.month + ("0" + cell.day).slice(-2);
-        return cellDate < this.today;
     }
 
     isCurrentMonth() {
@@ -408,4 +372,3 @@ export class TrainingFormComponent implements OnInit {
         }, 300);
     }
 }
-

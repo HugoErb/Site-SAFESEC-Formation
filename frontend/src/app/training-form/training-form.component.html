@@ -1,54 +1,4 @@
-<header class="px-4 lg:px-6 h-16 flex items-center fixed w-full bg-white z-50 shadow-sm border-b border-gray-200">
-	<a class="flex items-center justify-center cursor-pointer" href="/home" aria-label="Accueil SAFESEC Formation" (click)="navigateTo('home', 'landing'); $event.preventDefault()">
-		<img src="/assets/imgs/logo-64.webp" width="48" height="48" alt="Logo SAFESEC Formation" class="w-12" />
-		<span class="brand-lockup ml-3">
-			<span class="brand-lockup__name">SAFESEC</span>
-			<span class="brand-lockup__descriptor">Formation</span>
-		</span>
-	</a>
-
-	<!-- Navigation principale pour les grands écrans -->
-	<nav class="hidden h-full lg:flex ml-auto -mr-4 lg:-mr-6 items-center">
-		<a class="site-nav-link text-base font-medium" href="/home#services" (click)="navigateTo('home', 'services'); $event.preventDefault()">Services</a>
-		<a class="site-nav-link text-base font-medium" href="/home#formateur" (click)="navigateTo('home', 'formateur'); $event.preventDefault()">Formateur</a>
-		<a class="site-nav-link text-base font-medium" href="/home#catalogue" (click)="navigateTo('home', 'catalogue'); $event.preventDefault()">Catalogue</a>
-		<a class="site-nav-link text-base font-medium" href="/home#contact" (click)="navigateTo('home', 'contact'); $event.preventDefault()">Contact</a>
-	</nav>
-
-	<!-- Menu burger pour les petits écrans -->
-	<button
-		type="button"
-		class="site-menu-toggle lg:hidden ml-auto mr-3"
-		aria-label="Ouvrir ou fermer le menu"
-		[attr.aria-expanded]="burgerMenuOpened"
-		aria-controls="mobile-navigation"
-		(click)="toggleBurgerMenu($event)"
-	>
-		<i class="fa-solid fa-bars" aria-hidden="true"></i>
-	</button>
-	<nav #menuBurger id="mobile-navigation" class="lg:hidden absolute top-full left-0 w-full bg-white shadow-md animate-appear mt-[-5px]" aria-label="Navigation mobile" *ngIf="burgerMenuOpened">
-		<a class="block cursor-pointer px-4 py-2 text-sm text-gray-800 hover:bg-blue-500 hover:text-white" href="/home#services" (click)="navigateTo('home', 'services'); $event.preventDefault()">
-			Services
-		</a>
-		<a
-			class="block cursor-pointer px-4 py-2 text-sm text-gray-800 hover:bg-blue-500 hover:text-white"
-			href="/home#formateur"
-			(click)="navigateTo('home', 'formateur'); $event.preventDefault()"
-		>
-			Formateur
-		</a>
-		<a
-			class="block cursor-pointer px-4 py-2 text-sm text-gray-800 hover:bg-blue-500 hover:text-white"
-			href="/home#catalogue"
-			(click)="navigateTo('home', 'catalogue'); $event.preventDefault()"
-		>
-			Catalogue
-		</a>
-		<a class="block cursor-pointer px-4 py-2 text-sm text-gray-800 hover:bg-blue-500 hover:text-white" href="/home#contact" (click)="navigateTo('home', 'contact'); $event.preventDefault()">
-			Contact
-		</a>
-	</nav>
-</header>
+<app-site-header />
 
 <main class="flex-1 container mx-auto">
 	<div class="fixed top-16 left-4 p-4 lg:block hidden">
@@ -61,7 +11,7 @@
 			<div class="mx-auto max-w-3xl space-y-8">
 				<div class="space-y-4 text-center">
 					<h1 class="text-4xl font-bold tracking-tighter sm:text-5xl">Demande de formation</h1>
-					<p class="text-gray-500 md:text-xl/relaxed xl:text-xl/relaxed dark:text-gray-400">
+					<p class="text-gray-500 md:text-xl/relaxed xl:text-xl/relaxed">
 						Remplissez le formulaire ci-dessous pour faire une demande de formation. Cette demande sera étudiée et nous reviendrons vers
 						vous dès que possible.
 					</p>
@@ -73,9 +23,10 @@
 							<div class="space-y-2">
 								<label class="text-sm font-medium leading-none" for="cityMail">Ville</label>
 								<input
-									class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+									class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 									id="cityMail"
 									name="cityMail"
+									maxlength="120"
 									[(ngModel)]="cityMail"
 									placeholder="Entrez votre ville"
 								/>
@@ -83,7 +34,7 @@
 							<div class="space-y-2">
 								<label class="text-sm font-medium leading-none" for="postalCodeMail">Code postal</label>
 								<input
-									class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+									class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 									id="postalCodeMail"
 									name="postalCodeMail"
 									[(ngModel)]="postalCodeMail"
@@ -96,9 +47,10 @@
 							<div class="space-y-2">
 								<label class="text-sm font-medium leading-none" for="countryMail">Pays</label>
 								<input
-									class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+									class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 									id="countryMail"
 									name="countryMail"
+									maxlength="80"
 									[(ngModel)]="countryMail"
 									placeholder="Entrez votre pays"
 								/>
@@ -106,9 +58,10 @@
 							<div class="space-y-2">
 								<label class="text-sm font-medium leading-none" for="addressMail">Adresse de la formation</label>
 								<input
-									class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+									class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 									id="addressMail"
 									name="addressMail"
+									maxlength="255"
 									[(ngModel)]="addressMail"
 									placeholder="Entrez l'adresse de la formation"
 								/>
@@ -122,9 +75,10 @@
 								<div class="space-y-2">
 									<label class="text-sm font-medium leading-none" for="nameMail">Nom</label>
 									<input
-										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 										id="nameMail"
 										name="nameMail"
+										maxlength="120"
 										[(ngModel)]="nameMail"
 										placeholder="Entrez votre nom"
 									/>
@@ -132,9 +86,10 @@
 								<div class="space-y-2">
 									<label class="text-sm font-medium leading-none" for="emailMail">Email</label>
 									<input
-										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 										id="emailMail"
 										name="emailMail"
+										maxlength="254"
 										[(ngModel)]="emailMail"
 										placeholder="Entrez votre email"
 										type="email"
@@ -145,21 +100,22 @@
 								<div class="space-y-2">
 									<label class="text-sm font-medium leading-none" for="phoneNumberMail">Téléphone</label>
 									<input
-										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 										id="phoneNumberMail"
 										placeholder="Entrez votre numéro de téléphone"
 										type="tel"
 										name="phoneNumberMail"
 										[(ngModel)]="phoneNumberMail"
-										(input)="commonService.formatAndRestrictPhoneInput($event)"
+										(input)="phoneNumberMail = commonService.formatAndRestrictPhoneInput($event)"
 									/>
 								</div>
 								<div class="space-y-2">
 									<label class="text-sm font-medium leading-none" for="companyMail">Entreprise</label>
 									<input
-										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 										id="companyMail"
 										name="companyMail"
+										maxlength="160"
 										[(ngModel)]="companyMail"
 										placeholder="Entrez le nom de votre entreprise"
 									/>
@@ -169,7 +125,7 @@
 								<div class="space-y-2">
 									<label class="text-sm font-medium leading-none" for="companySiretMail">Numéro SIRET</label>
 									<input
-										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 										id="companySiretMail"
 										name="companySiretMail"
 										[(ngModel)]="companySiretMail"
@@ -184,18 +140,20 @@
 							<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 								<div class="space-y-2">
 									<label class="text-sm font-medium leading-none" for="chosenTrainingName">Formation choisie</label>
-									<input
-										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:cursor-not-allowed disabled:opacity-50"
+									<select
+										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 										id="chosenTrainingName"
 										name="chosenTrainingName"
-										[value]="chosenTrainingName"
-										[disabled]="true"
-									/>
+										[(ngModel)]="chosenTrainingName"
+									>
+										<option value="" disabled>Sélectionnez une formation</option>
+										<option *ngFor="let training of trainings" [value]="training">{{ training }}</option>
+									</select>
 								</div>
 								<div class="space-y-2">
 									<label class="text-sm font-medium leading-none" for="personNumberMail">Nombre de personnes</label>
 									<input
-										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 										id="personNumberMail"
 										name="personNumberMail"
 										[(ngModel)]="personNumberMail"
@@ -209,41 +167,60 @@
 								<div class="space-y-2">
 									<label class="text-sm font-medium leading-none" for="jobTrainedMail">Métier formé</label>
 									<input
-										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 										id="jobTrainedMail"
 										name="jobTrainedMail"
+										maxlength="160"
 										[(ngModel)]="jobTrainedMail"
 										placeholder="Entrez le métier de la population formée"
 									/>
 								</div>
-								<div class="space-y-2 relative">
+								<div class="space-y-2 relative" (focusout)="closeCalendarOnLeave($event)" (keydown.escape)="closeCalendar()">
 									<label class="text-sm font-medium leading-none" for="trainingDateMail">Date souhaitée de la formation</label>
 									<input
+										#trainingDateInput
 										type="text"
 										id="trainingDateMail"
 										[(ngModel)]="trainingDateMail"
-										(focus)="focus()"
-										(blur)="blur()"
+										(click)="openCalendar($event)"
+										(keydown.enter)="openCalendar($event)"
+										(keydown.space)="openCalendar($event)"
+										(keydown.arrowdown)="openCalendar($event)"
 										placeholder="Sélectionnez une date"
 										name="trainingDateMail"
 										readonly
-										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+										role="combobox"
+										aria-haspopup="dialog"
+										aria-controls="trainingCalendar"
+										[attr.aria-expanded]="active"
+										class="flex h-10 w-full transition-all duration-100 ease-out rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 									/>
-									<div class="absolute z-10 w-full flex flex-col animate-appear" *ngIf="active" (mousedown)="prevent($event)">
+									<!-- mousedown bloqué : le focus reste dans le champ, sinon le calendrier se fermerait avant le clic. -->
+									<div
+										id="trainingCalendar"
+										role="dialog"
+										aria-label="Choix de la date"
+										class="absolute z-10 w-full flex flex-col animate-appear"
+										*ngIf="active"
+										(mousedown)="$event.preventDefault()"
+									>
 										<div class="bg-blue-500 text-white pb-3 pt-1 flex flex-col items-center">
 											<div class="flex justify-between items-center w-full h-10 px-4">
-												<i
-													(click)="!isCurrentMonth() && setPreviousMonth()"
-													[ngClass]="{
-														'text-gray-400 cursor-not-allowed': isCurrentMonth(),
-														'cursor-pointer': !isCurrentMonth()
-													}"
-													class="fa-solid fa-chevron-left text-lg"
-												></i>
-												<div class="text-lg">
+												<button
+													type="button"
+													aria-label="Mois précédent"
+													[attr.aria-disabled]="isCurrentMonth()"
+													[ngClass]="{ 'text-gray-400 cursor-not-allowed': isCurrentMonth() }"
+													(click)="setPreviousMonth()"
+												>
+													<i class="fa-solid fa-chevron-left text-lg" aria-hidden="true"></i>
+												</button>
+												<div class="text-lg" aria-live="polite">
 													{{ monthYearFormatted }}
 												</div>
-												<i class="fa-solid fa-chevron-right cursor-pointer text-lg" (click)="setNextMonth()"></i>
+												<button type="button" aria-label="Mois suivant" (click)="setNextMonth()">
+													<i class="fa-solid fa-chevron-right text-lg" aria-hidden="true"></i>
+												</button>
 											</div>
 											<div class="flex justify-between w-full text-sm">
 												<div class="flex-1 text-center" *ngFor="let day of days">
@@ -257,23 +234,26 @@
 												[ngClass]="{ 'animate-swipeLeft': swipeLeft, 'animate-swipeRight': swipeRight }"
 												*ngFor="let row of calendarDays"
 											>
-												<div
+												<button
+													type="button"
 													*ngFor="let cell of row"
-													class="flex justify-center items-center border p-2 transition-all duration-300 flex-1 max-w-1/7 relative group"
+													class="flex justify-center items-center border p-2 transition-all duration-300 flex-1 relative group"
 													[ngClass]="{
-														'cursor-pointer hover:text-blue-600': !isDisabled(cell),
+														'hover:text-blue-600': !isDisabled(cell),
 														'bg-gray-200 text-gray-400 cursor-not-allowed': isDisabled(cell),
 														'text-blue-500': isSelected(cell)
 													}"
-													[style.height]="cellHeightUnit"
-													(click)="!isDisabled(cell) && selectDay(cell)"
+													[disabled]="isDisabled(cell)"
+													[attr.aria-label]="cell.day + ' ' + monthes[cell.month] + ' ' + cell.year"
+													[attr.aria-pressed]="isSelected(cell)"
+													(click)="selectDay(cell)"
 												>
 													{{ cell.day }}
-													<div
+													<span
 														*ngIf="!isDisabled(cell)"
 														class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-1 bg-blue-500 transition-transform duration-300 scale-x-0 group-hover:scale-x-100 origin-center"
-													></div>
-												</div>
+													></span>
+												</button>
 											</div>
 										</div>
 									</div>
@@ -283,9 +263,10 @@
 						<div class="space-y-2">
 							<label class="text-sm font-medium leading-none" for="moreInformationMail">Informations complémentaires</label>
 							<textarea
-								class="flex w-full transition-all duration-100 ease-out rounded-md border border-input bg-background resize-none px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-h-[100px]"
+								class="flex w-full transition-all duration-100 ease-out rounded-md border resize-none px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 min-h-[100px]"
 								id="moreInformationMail"
 								name="moreInformationMail"
+								maxlength="5000"
 								autocomplete="off"
 								placeholder="Entrez vos informations complémentaires, si vous en avez à nous soumettre"
 								[(ngModel)]="moreInformationMail"
@@ -293,7 +274,7 @@
 						</div>
 						<button
 							type="submit"
-							class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 text-primary-foreground h-10 px-4 py-2 w-full bg-blue-500 text-white hover:bg-blue-600 cursor-pointer"
+							class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 h-10 px-4 py-2 w-full bg-blue-500 text-white hover:bg-blue-600 cursor-pointer"
 							[disabled]="commonService.isSending"
 						>
 							Envoyer la demande de formation

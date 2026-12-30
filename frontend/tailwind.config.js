@@ -35,13 +35,6 @@ module.exports = {
         swipeLeft: 'swipeLeft 0.3s ease forwards',
         swipeRight: 'swipeRight 0.3s ease forwards',
       },
-      transformOrigin: {
-        'center': 'center',
-      },
-      scale: {
-        '0': '0',
-        '100': '1',
-      },
     },
   },
   plugins: [daisyui],

@@ -1,16 +1,14 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { SeoService } from '../seo.service';
+import { SiteHeaderComponent } from '../site-header/site-header.component';
 
 @Component({
   selector: 'app-not-found',
   standalone: true,
-  imports: [CommonModule],
+  imports: [SiteHeaderComponent],
   templateUrl: './not-found.component.html'
 })
 export class NotFoundComponent {
-  burgerMenuOpened = false;
-
   constructor(private readonly seo: SeoService) {
     this.seo.updatePage({
       title: 'Page introuvable | SAFESEC Formation',
@@ -18,9 +16,5 @@ export class NotFoundComponent {
       path: '/404',
       robots: 'noindex, nofollow'
     });
-  }
-
-  toggleBurgerMenu(): void {
-    this.burgerMenuOpened = !this.burgerMenuOpened;
   }
 }

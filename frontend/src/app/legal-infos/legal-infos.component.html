@@ -1,54 +1,4 @@
-<header class="px-4 lg:px-6 h-16 flex items-center fixed w-full bg-white z-50 shadow-sm border-b border-gray-200">
-	<a class="flex items-center justify-center cursor-pointer" href="/home" aria-label="Accueil SAFESEC Formation" (click)="navigateTo('home', 'landing'); $event.preventDefault()">
-		<img src="/assets/imgs/logo-64.webp" width="48" height="48" alt="Logo SAFESEC Formation" class="w-12" />
-		<span class="brand-lockup ml-3">
-			<span class="brand-lockup__name">SAFESEC</span>
-			<span class="brand-lockup__descriptor">Formation</span>
-		</span>
-	</a>
-
-	<!-- Navigation principale pour les grands écrans -->
-	<nav class="hidden h-full lg:flex ml-auto -mr-4 lg:-mr-6 items-center">
-		<a class="site-nav-link text-base font-medium" href="/home#services" (click)="navigateTo('home', 'services'); $event.preventDefault()">Services</a>
-		<a class="site-nav-link text-base font-medium" href="/home#formateur" (click)="navigateTo('home', 'formateur'); $event.preventDefault()">Formateur</a>
-		<a class="site-nav-link text-base font-medium" href="/home#catalogue" (click)="navigateTo('home', 'catalogue'); $event.preventDefault()">Catalogue</a>
-		<a class="site-nav-link text-base font-medium" href="/home#contact" (click)="navigateTo('home', 'contact'); $event.preventDefault()">Contact</a>
-	</nav>
-
-	<!-- Menu burger pour les petits écrans -->
-	<button
-		type="button"
-		class="site-menu-toggle lg:hidden ml-auto mr-3"
-		aria-label="Ouvrir ou fermer le menu"
-		[attr.aria-expanded]="burgerMenuOpened"
-		aria-controls="mobile-navigation"
-		(click)="toggleBurgerMenu($event)"
-	>
-		<i class="fa-solid fa-bars" aria-hidden="true"></i>
-	</button>
-	<nav #menuBurger id="mobile-navigation" class="lg:hidden absolute top-full left-0 w-full bg-white shadow-md animate-appear mt-[-5px]" aria-label="Navigation mobile" *ngIf="burgerMenuOpened">
-		<a class="block cursor-pointer px-4 py-2 text-sm text-gray-800 hover:bg-blue-500 hover:text-white" href="/home#services" (click)="navigateTo('home', 'services'); $event.preventDefault()">
-			Services
-		</a>
-		<a
-			class="block cursor-pointer px-4 py-2 text-sm text-gray-800 hover:bg-blue-500 hover:text-white"
-			href="/home#formateur"
-			(click)="navigateTo('home', 'formateur'); $event.preventDefault()"
-		>
-			Formateur
-		</a>
-		<a
-			class="block cursor-pointer px-4 py-2 text-sm text-gray-800 hover:bg-blue-500 hover:text-white"
-			href="/home#catalogue"
-			(click)="navigateTo('home', 'catalogue'); $event.preventDefault()"
-		>
-			Catalogue
-		</a>
-		<a class="block cursor-pointer px-4 py-2 text-sm text-gray-800 hover:bg-blue-500 hover:text-white" href="/home#contact" (click)="navigateTo('home', 'contact'); $event.preventDefault()">
-			Contact
-		</a>
-	</nav>
-</header>
+<app-site-header />
 
 <main class="flex-1 container mx-auto pt-16">
 	<div class="fixed top-16 left-4 p-4 lg:block hidden">
@@ -59,7 +9,7 @@
 	<section class="animate-appear mx-4">
 		<div class="space-y-4 text-center mt-12 mb-8">
 			<h1 class="text-4xl font-bold tracking-tighter sm:text-5xl">Mentions légales</h1>
-			<p class="text-gray-500 md:text-xl/relaxed xl:text-xl/relaxed dark:text-gray-400">
+			<p class="text-gray-500 md:text-xl/relaxed xl:text-xl/relaxed">
 				Retrouvez ici les détails juridiques, les informations obligatoires ou encore les coordonnées du responsable du site.
 			</p>
 		</div>
@@ -68,28 +18,28 @@
 			<div class="dui-collapse-title text-xl font-medium">Définitions</div>
 			<div class="dui-collapse-content text-justify overflow-x-auto overflow-y-hidden break-words">
 				<p>
-					Client : tout professionnel ou personne physique capable au sens des articles 1123 et suivants du Code civil, ou personne morale,
+					Client : tout professionnel ou personne physique capable au sens des articles 1145 et suivants du Code civil, ou personne morale,
 					qui visite le Site objet des présentes conditions générales.
 					<br />
 					<br />
-					Prestations et Services : Ce que https://www.safesec-formation.fr met à disposition des Clients.
+					Prestations et Services : Ce que https://safesec-formation.fr met à disposition des Clients.
 					<br />
 					<br />
-					Contenu : Ensemble des éléments constituants l’information présente sur le Site, notamment textes – images – vidéos.
+					Contenu : Ensemble des éléments constituant l’information présente sur le Site, notamment textes – images – vidéos.
 					<br />
 					<br />
-					Informations clients : données personnelles transmises à https://www.safesec-formation.fr au moyen des formulaires afin de traiter
+					Informations clients : données personnelles transmises à https://safesec-formation.fr au moyen des formulaires afin de traiter
 					les demandes de contact et de formation.
 					<br />
 					<br />
 					Utilisateur : Internaute se connectant, utilisant le site susnommé.
 					<br />
 					<br />
-					Informations personnelles : « Les informations qui permettent, sous quelque forme que ce soit, directement ou non,
-					l'identification des personnes physiques auxquelles elles s'appliquent » (article 4 de la loi n° 78-17 du 6 janvier 1978).
+					Informations personnelles : toute information se rapportant à une personne physique identifiée ou identifiable, directement ou
+					indirectement (article 4 du Règlement Général sur la Protection des Données).
 					<br />
 					<br />
-					Les termes « données à caractère personnel », « personne concernée », « sous traitant » et « données sensibles » ont le sens
+					Les termes « données à caractère personnel », « personne concernée », « sous-traitant » et « données sensibles » ont le sens
 					défini par le Règlement Général sur la Protection des Données (RGPD : n° 2016-679).
 				</p>
 			</div>
@@ -100,11 +50,15 @@
 			<div class="dui-collapse-content text-justify overflow-x-auto overflow-y-hidden break-words">
 				<p>
 					En vertu de l'article 1-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, il est précisé aux
-					utilisateurs du site internet https://www.safesec-formation.fr l'identité des différents intervenants dans le cadre de sa
+					utilisateurs du site internet https://safesec-formation.fr l'identité des différents intervenants dans le cadre de sa
 					réalisation et de son suivi :
 					<br />
 					<br />
 					Propriétaire : Eribon Christophe, Entrepreneur Individuel
+					<br />
+					SIRET : 931 529 614 00014
+					<br />
+					Déclaration d’activité de formation : enregistrée sous le numéro 75 17 03271 17. Cet enregistrement ne vaut pas agrément de l’État.
 					<br />
 					Capital social : Non applicable
 					<br />
@@ -112,8 +66,12 @@
 					<br />
 					Siège social : 17380 Annezay
 					<br />
+					Téléphone : 06 58 34 78 07
 					<br />
-					Hébergeur : OVH SAS – 2 rue Kellermann 59100 Roubaix 1007
+					E-mail : safesecformation&#64;gmail.com
+					<br />
+					<br />
+					Hébergeur : OVH SAS – 2 rue Kellermann 59100 Roubaix – Téléphone : 1007
 					<br />
 					Directeur de la publication : Christophe Eribon
 					<br />
@@ -133,15 +91,15 @@
 					compte tout ou partie des éléments ou travaux du Site.
 					<br />
 					<br />
-					L’utilisation du site https://www.safesec-formation.fr implique l’acceptation pleine et entière des conditions générales
+					L’utilisation du site https://safesec-formation.fr implique l’acceptation pleine et entière des conditions générales
 					d’utilisation ci-après décrites. Ces conditions d’utilisation sont susceptibles d’être modifiées ou complétées à tout moment, les
-					utilisateurs du site https://www.safesec-formation.fr sont donc invités à les consulter de manière régulière.
+					utilisateurs du site https://safesec-formation.fr sont donc invités à les consulter de manière régulière.
 					<br />
 					<br />
 					Ce site internet est normalement accessible à tout moment aux utilisateurs. Une interruption pour raison de maintenance technique
-					peut être toutefois décidée par https://www.safesec-formation.fr.
+					peut être toutefois décidée par https://safesec-formation.fr.
 					<br />
-					Le site web https://www.safesec-formation.fr est mis à jour régulièrement par le responsable de https://www.safesec-formation.fr.
+					Le site web https://safesec-formation.fr est mis à jour régulièrement par le responsable de https://safesec-formation.fr.
 					De la même façon, les mentions légales peuvent être modifiées à tout moment : elles s’imposent néanmoins à l’utilisateur qui est
 					invité à s’y référer le plus souvent possible afin d’en prendre connaissance.
 				</p>
@@ -152,14 +110,14 @@
 			<div class="dui-collapse-title text-xl font-medium">3. Description des services fournis</div>
 			<div class="dui-collapse-content text-justify overflow-x-auto overflow-y-hidden break-words">
 				<p>
-					Le site internet https://www.safesec-formation.fr a pour objet de fournir une information concernant l’activité de
-					SAFESEC Formation. https://www.safesec-formation.fr s’efforce de fournir sur le site https://www.safesec-formation.fr des informations
+					Le site internet https://safesec-formation.fr a pour objet de fournir une information concernant l’activité de
+					SAFESEC Formation. https://safesec-formation.fr s’efforce de fournir sur le site https://safesec-formation.fr des informations
 					aussi précises que possible. Toutefois, il ne pourra être tenu responsable des oublis, des inexactitudes et des carences dans la
 					mise à jour, qu’elles soient de son fait ou du fait des tiers partenaires qui lui fournissent ces informations.
 					<br />
 					<br />
-					Toutes les informations indiquées sur le site https://www.safesec-formation.fr sont données à titre indicatif, et sont
-					susceptibles d’évoluer. Par ailleurs, les renseignements figurant sur le site https://www.safesec-formation.fr ne sont pas
+					Toutes les informations indiquées sur le site https://safesec-formation.fr sont données à titre indicatif, et sont
+					susceptibles d’évoluer. Par ailleurs, les renseignements figurant sur le site https://safesec-formation.fr ne sont pas
 					exhaustifs. Ils sont donnés sous réserve de modifications ayant été apportées depuis leur mise en ligne.
 				</p>
 			</div>
@@ -171,7 +129,7 @@
 				<p>
 					Le site utilise la technologie JavaScript. Le site Internet ne pourra être tenu responsable de dommages matériels liés à
 					l’utilisation du site. De plus, l’utilisateur du site s’engage à accéder au site en utilisant un matériel récent, ne contenant pas
-					de virus et avec un navigateur de dernière génération mis-à-jour. Le site https://www.safesec-formation.fr est hébergé chez un
+					de virus et avec un navigateur de dernière génération mis à jour. Le site https://safesec-formation.fr est hébergé chez un
 					prestataire sur le territoire de l’Union Européenne conformément aux dispositions du Règlement Général sur la Protection des
 					Données (RGPD : n° 2016-679).
 					<br />
@@ -182,7 +140,7 @@
 					défaillance de ses infrastructures ou si les Prestations et Services génèrent un trafic réputé anormal.
 					<br />
 					<br />
-					https://www.safesec-formation.fr et l’hébergeur ne pourront être tenus responsables en cas de dysfonctionnement du réseau
+					https://safesec-formation.fr et l’hébergeur ne pourront être tenus responsables en cas de dysfonctionnement du réseau
 					Internet, des lignes téléphoniques ou du matériel informatique et de téléphonie lié notamment à l’encombrement du réseau empêchant
 					l’accès au serveur.
 				</p>
@@ -193,10 +151,10 @@
 			<div class="dui-collapse-title text-xl font-medium">5. Propriété intellectuelle et contrefaçons</div>
 			<div class="dui-collapse-content text-justify overflow-x-auto overflow-y-hidden break-words">
 				<p>
-					https://www.safesec-formation.fr est propriétaire des droits de propriété intellectuelle et détient les droits d’usage sur tous
+					https://safesec-formation.fr est propriétaire des droits de propriété intellectuelle et détient les droits d’usage sur tous
 					les éléments accessibles sur le site internet, notamment les textes, images, graphismes, logos, vidéos, icônes et sons. Toute
 					reproduction, représentation, modification, publication, adaptation de tout ou partie des éléments du site, quel que soit le moyen
-					ou le procédé utilisé, est interdite, sauf autorisation écrite préalable de : https://www.safesec-formation.fr.
+					ou le procédé utilisé, est interdite, sauf autorisation écrite préalable de : https://safesec-formation.fr.
 					<br />
 					<br />
 					Toute exploitation non autorisée du site ou de l’un quelconque des éléments qu’il contient sera considérée comme constitutive
@@ -210,17 +168,17 @@
 			<div class="dui-collapse-title text-xl font-medium">6. Limitations de responsabilité</div>
 			<div class="dui-collapse-content text-justify overflow-x-auto overflow-y-hidden break-words">
 				<p>
-					https://www.safesec-formation.fr agit en tant qu’éditeur du site. https://www.safesec-formation.fr est responsable de la qualité
+					https://safesec-formation.fr agit en tant qu’éditeur du site. https://safesec-formation.fr est responsable de la qualité
 					et de la véracité du Contenu qu’il publie.
 					<br />
 					<br />
-					https://www.safesec-formation.fr ne pourra être tenu responsable des dommages directs et indirects causés au matériel de
-					l’utilisateur, lors de l’accès au site internet https://www.safesec-formation.fr, et résultant soit de l’utilisation d’un matériel
+					https://safesec-formation.fr ne pourra être tenu responsable des dommages directs et indirects causés au matériel de
+					l’utilisateur, lors de l’accès au site internet https://safesec-formation.fr, et résultant soit de l’utilisation d’un matériel
 					ne répondant pas aux spécifications indiquées au point 4, soit de l’apparition d’un bug ou d’une incompatibilité.
 					<br />
 					<br />
-					https://www.safesec-formation.fr ne pourra également être tenu responsable des dommages indirects (tels par exemple qu’une perte
-					de marché ou perte d’une chance) consécutifs à l’utilisation du site https://www.safesec-formation.fr.
+					https://safesec-formation.fr ne pourra également être tenu responsable des dommages indirects (tels par exemple qu’une perte
+					de marché ou perte d’une chance) consécutifs à l’utilisation du site https://safesec-formation.fr.
 				</p>
 			</div>
 		</div>
@@ -301,7 +259,7 @@
 			<div class="dui-collapse-title text-xl font-medium">10. Droit applicable et attribution de juridiction</div>
 			<div class="dui-collapse-content text-justify overflow-x-auto overflow-y-hidden break-words">
 				<p>
-					Tout litige en relation avec l’utilisation du site https://www.safesec-formation.fr est soumis au droit français. En dehors des
+					Tout litige en relation avec l’utilisation du site https://safesec-formation.fr est soumis au droit français. En dehors des
 					cas où la loi ne le permet pas, il est fait attribution exclusive de juridiction aux tribunaux compétents de La Rochelle.
 				</p>
 			</div>

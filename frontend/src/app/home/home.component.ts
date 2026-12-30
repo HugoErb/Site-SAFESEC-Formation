@@ -1,10 +1,10 @@
-import { isPlatformBrowser } from '@angular/common';
-import { Component, ElementRef, HostListener, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonService } from '../common.service';
 import { SeoService } from '../seo.service';
+import { TRAININGS } from '../trainings';
 
 @Component({
   selector: 'app-home',
@@ -13,13 +13,12 @@ import { SeoService } from '../seo.service';
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
   constructor(
     private router: Router,
     private activatedRoute: ActivatedRoute,
     protected commonService: CommonService,
-    private readonly seo: SeoService,
-    @Inject(PLATFORM_ID) private readonly platformId: object
+    private readonly seo: SeoService
   ) { }
   burgerMenuOpened: boolean = false;
   headerScrolled: boolean = false;
@@ -68,14 +67,7 @@ export class HomeComponent {
           hasOfferCatalog: {
             '@type': 'OfferCatalog',
             name: 'Catalogue de formations SAFESEC',
-            itemListElement: [
-              'Gestion des incivilités et des agressions',
-              'Self-défense en milieu professionnel',
-              'Sauvetage Secourisme du Travail (SST)',
-              'Attentat et agression collective avec arme',
-              'Sécurisation de site',
-              'Plan de formation personnalisé'
-            ].map((name) => ({
+            itemListElement: TRAININGS.map((name) => ({
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Course',
@@ -107,21 +99,7 @@ export class HomeComponent {
 
   @HostListener('window:scroll')
   updateHeaderState(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.headerScrolled = window.scrollY > 16;
-    }
-  }
-
-  /**
-  * Navigue vers un composant spécifié.
-  *
-  * @param {string} composant - Le nom du composant vers lequel naviguer. Cela doit être le chemin ou
-  *                             la route associée au composant cible dans la configuration de routage Angular.
-  */
-  navigateTo(component: string) {
-    this.router.navigate([component]).then(() => {
-      window.scrollTo(0, 0);
-    });
+    this.headerScrolled = window.scrollY > 16;
   }
 
   /**
@@ -150,10 +128,6 @@ export class HomeComponent {
   * @param sectionId L'identifiant de l'élément HTML vers lequel défiler.
   */
   scrollToSection(sectionId: string): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-
     this.burgerMenuOpened = false;
 
     setTimeout(() => {

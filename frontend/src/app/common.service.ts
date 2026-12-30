@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import type { HttpErrorResponse } from '@angular/common/http';
 import { MailService } from './mail.service';
 import type { SweetAlertOptions } from 'sweetalert2';
 
@@ -18,28 +19,20 @@ export class CommonService {
     /**
     * Filtre et formate la saisie d'un numéro de téléphone dans un champ de saisie HTML.
     * Seules les valeurs numériques sont conservées, et un espace est ajouté tous les deux chiffres.
-    * Limite la saisie à un maximum de 10 chiffres.
+    * L'indicatif français (+33 ou 0033) est remplacé par un 0, puis la saisie est limitée à 10 chiffres.
+    * La valeur renvoyée doit être affectée au modèle : modifier le champ ne met pas à jour `ngModel`.
     * 
     * @param event L'événement d'entrée déclenché lors de la saisie dans le champ de saisie.
     *              L'événement doit être de type `Event`.
     */
     formatAndRestrictPhoneInput(event: Event): string {
         const input = event.target as HTMLInputElement;
-        const value = input.value;
-        let formattedValue = '';
+        const numbers = input.value
+            .replace(/^\s*(?:\+|00)\s*33\s*(?:\(0\))?/, '0')
+            .replace(/\D/g, '')
+            .slice(0, 10);
+        const formattedValue = numbers.match(/\d{1,2}/g)?.join(' ') ?? '';
 
-        // Supprimer tout caractère non numérique et appliquer le formatage
-        const numbers = value.replace(/\D/g, '').slice(0, 10);
-
-        // Ajouter des espaces tous les deux chiffres
-        for (let i = 0; i < numbers.length; i++) {
-            if (i !== 0 && i % 2 === 0) {
-                formattedValue += ' ';
-            }
-            formattedValue += numbers[i];
-        }
-
-        // Mettre à jour la valeur du modèle et de l'input
         input.value = formattedValue;
         return formattedValue;
     }
@@ -80,16 +73,18 @@ export class CommonService {
                     });
                     resolve(true);
                 },
-                error: () => {
+                error: ({ status }: HttpErrorResponse) => {
                     this.sending = false;
                     void this.showAlert({
                         position: 'top-end',
                         toast: true,
                         icon: 'error',
-                        html: '<span class="font-medium text-xl">Erreur lors de l\'envoi du message.</span>',
+                        html: `<span class="font-medium text-xl">${status === 429
+                            ? 'Trop de demandes envoyées, veuillez réessayer demain.'
+                            : 'Erreur lors de l\'envoi du message.'}</span>`,
                         showConfirmButton: false,
                         width: 'auto',
-                        timer: 3500
+                        timer: status === 429 ? 6000 : 3500
                     });
                     resolve(false);
                 }
@@ -187,14 +182,14 @@ export class CommonService {
     /**
     * Crée un objet de données mail en mappant les labels des champs de saisie à leurs valeurs.
     *
-    * @returns {any} L'objet `mailData` contenant les données des champs sous forme d'objets avec des clés appropriées.
+    * @returns L'objet `mailData` contenant les données des champs sous forme d'objets avec des clés appropriées.
     *                Les clés sont des versions normalisées des labels des champs, et les valeurs sont celles entrées par l'utilisateur.
     */
     public createMailData(inputLabelMap: Map<string, string>): Record<string, string> {
         const mailData: Record<string, string> = {};
         inputLabelMap.forEach((value, key) => {
             const objectKey = this.convertLabelToObjectKey(key);
-            mailData[objectKey] = value;
+            mailData[objectKey] = value.trim();
         });
         return mailData;
     }
