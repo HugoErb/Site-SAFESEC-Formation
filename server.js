@@ -13,4 +13,5 @@ const app = createApp({
   distDir: process.env.NODE_ENV === 'dev' ? undefined : path.join(__dirname, 'dist')
 });
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+// Uniquement en local : nginx est le seul point d'entrée.
+app.listen(PORT, '127.0.0.1', () => console.log(`Server running on port ${PORT}`));
